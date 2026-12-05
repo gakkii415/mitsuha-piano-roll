@@ -54,3 +54,11 @@
 - Deferred or rejected items / reasons:
 - Important flows / states / data decisions:
 - Durable feature decisions:
+
+### Current player
+
+- コア: 曲選択→YouTube再生→動画時刻に同期した音名付きピアノロール。音符データを初期搭載する。
+- 再生、一時停止、シーク、速度、A/Bリピート、片手表示、表示幅、音名方式、先読み、同期補正に対応。
+- 曲はcatalogと音符JSONに分離。動画IDだけ追加して自動採譜できるものではない。
+- 設定は曲ID単位のlocalStorage。API／譜面エラーは表示し、独立時計で勝手に再生を進めない。
+- 全曲照合の完了条件は公式動画で冒頭・中盤・終盤の実音を確認すること。APIモックテストでは代替しない。

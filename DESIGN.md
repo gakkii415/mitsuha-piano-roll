@@ -361,3 +361,14 @@ Yesの場合、装飾を追加する前に、構成、情報階層、コンテ�
 - Typography / color / spacing / shape direction:
 - Motion / responsive direction:
 - Durable design decisions:
+
+### Falling-note player direction
+
+- Primary task: YouTubeを聴きながら、音名付きの落下バーを鍵盤の位置に対応させて弾く。スマートフォンでの練習を優先する。
+- Reference: ユーザー添付1枚目（napia.gakuhuの演奏画面。元URL未提供）。暗い無地の譜面面、青／緑の長音バー、バー先端のドレミ、水平の到達線、直下の白黒鍵盤を観察。画像なのでDOM/CSSは取得不能。
+- Adopt: 音高と鍵盤の水平位置を一致させ、音名をバー内に常時表示。動画や装飾は譜面へ重ねない。2枚目の背景映像は不採用。
+- Structure: 動画を上に大きく積む案と、譜面中心＋動画を補助列に置く案を比較。Desktopは後者、Mobileは小さい動画→譜面→再生操作。設定はdetailsへ収納。
+- Typography: 日本語system sans、曲名28px、操作14px、補助12px。数字は等幅。音名は太字でバー幅が狭い場合に縦方向へ並べる。
+- Color/surface: #111512背景、#1b211e譜面、左手#91bdf0、右手#bcdf85。再生ボタンは右手の緑。パネルの境界は細線、影なし。
+- Signature: 到達線でバーと同色に点灯するドレミ鍵盤。自動再生なし。モーションは演奏情報に限定。
+- Mobile: 読みやすい鍵幅を保つ横スクロールと全音域表示を選べる。動画操作を塞がず、縦横両方に対応。

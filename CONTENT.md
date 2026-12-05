@@ -57,3 +57,10 @@
 - Deferred or rejected areas / reasons:
 - Sources / freshness / maintenance:
 - Durable content decisions:
+
+### Score content
+
+- 初期曲はローリンガール、wowaka feat. 初音ミク。公式動画IDはvnw8zURAxkU。
+- Online Sequencer公開譜面の2,700音を収録し、出典リンクとピアノアレンジであることを明示。原曲の全パート完全再現や実音同期検証済みとは表示しない。
+- 未登録の曲を架空のライブラリ項目として並べない。追加時は曲名、作者、動画、出典、音符、同期補正を一組にする。
+- 左右は中央ドでの分割であり、編曲者が指定した運指ではない。音符の定義と変換情報はREADMEを参照。

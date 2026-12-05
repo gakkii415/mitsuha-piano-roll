@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rolling-girl",
+    "title": "ローリンガール",
+    "artist": "wowaka feat. 初音ミク",
+    "videoId": "vnw8zURAxkU",
+    "score": "songs/rolling-girl.json",
+    "bpm": 195,
+    "offset": 0,
+    "timeScale": 1,
+    "arrangement": "ピアノアレンジ",
+    "source": "https://onlinesequencer.net/4186898",
+    "sourceLabel": "Online Sequencer #4186898",
+    "description": "公開ピアノ譜を表示用に変換。原曲の全パートを再現する譜面ではありません。左右は中央ドを境に振り分けています。公式動画との実音照合は未完了です。時刻のずれは「表示・同期設定」で調整できます。"
+  }
+]
