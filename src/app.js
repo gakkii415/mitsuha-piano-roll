@@ -37,7 +37,9 @@ function initYouTube(){
 window.onYouTubeIframeAPIReady=initYouTube;
 function loadYouTube(){if(window.YT?.Player){initYouTube();return;}const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>errorVideo('接続エラー');document.head.append(s);setTimeout(()=>{if(!ready&&!failed)status('video-status','YouTubeへの接続に時間がかかっています。通信環境を確認して再読み込みしてください。',true);},15000);}
 async function loadSong(selected){
- const id=++loadId;song=selected;notesReady=false;loop=false;failed=false;controls();$('loop').setAttribute('aria-pressed','false');$('loop-panel').hidden=true;videoTime=0;duration=0;
+ const id=++loadId;song=selected;
+ const url=new URL(location.href);url.searchParams.set('song',song.id);history.replaceState(null,'',url);
+ $('song-number').textContent=String(catalog.indexOf(song)+1).padStart(2,'0');renderLibrary();notesReady=false;loop=false;failed=false;controls();$('loop').setAttribute('aria-pressed','false');$('loop-panel').hidden=true;videoTime=0;duration=0;
  if(ready){player.pauseVideo();player.cueVideoById(song.videoId);}
  $('song-title').textContent=song.title;$('artist').textContent=song.artist;$('bpm').textContent=song.bpm;$('arrangement').textContent=song.arrangement;
  $('watch').href=`https://www.youtube.com/watch?v=${song.videoId}`;$('score-source').href=song.source;$('score-source').textContent=`${song.sourceLabel} ↗`;$('score-description').textContent=song.description;
@@ -45,11 +47,11 @@ async function loadSong(selected){
  status('score-status','譜面を読み込んでいます…');
  try{
   const res=await fetch(song.score);if(!res.ok)throw Error(`HTTP ${res.status}`);const data=validateScore(await res.json());if(id!==loadId)return;
-  roll.configure({notes:data});notesReady=true;roll.center();controls();status('score-status',`${data.length.toLocaleString()}音 · ピアノアレンジ譜`);
+  roll.configure({notes:data});notesReady=true;roll.center();controls();status('score-status',`${data.length.toLocaleString()}音 · ${song.arrangement}`);
  }catch(e){if(id!==loadId)return;status('score-status',`譜面を読み込めませんでした。再読み込みしてください。 ${e.message}`,true);}
  initYouTube();
 }
-function renderLibrary(){const list=$('song-list');list.replaceChildren();for(const item of catalog){const b=document.createElement('button');b.textContent=item.title;const small=document.createElement('small');small.textContent=item.artist;b.append(small);b.onclick=()=>{if(song?.id!==item.id)loadSong(item);$('library').close();};list.append(b);}}
+function renderLibrary(){const list=$('song-list');list.replaceChildren();for(const item of catalog){const b=document.createElement('button');b.textContent=item.title;b.setAttribute('aria-pressed',String(item.id===song?.id));const small=document.createElement('small');small.textContent=item.artist;b.append(small);b.onclick=()=>{if(song?.id!==item.id)loadSong(item);$('library').close();};list.append(b);}}
 function seek(t){if(!ready||failed||!Number.isFinite(t))return;videoTime=clamp(t,0,duration||0);player.seekTo(videoTime,true);roll.draw(scoreTime(videoTime,settings.offset,settings.scale));updateTimeline();}
 function toggle(){if(!ready||failed||!notesReady)return;if(player.getPlayerState()===1)player.pauseVideo();else{if(player.getPlayerState()===0)seek(loop?+$('loop-a').value:0);player.playVideo();}}
 function updateTimeline(){if(!seeking){$('seek').max=duration||1;$('seek').value=videoTime;}$('time').textContent=formatTime(videoTime);$('duration').textContent=duration?formatTime(duration):'—:—';$('seek').setAttribute('aria-valuetext',`${formatTime(videoTime)} / ${formatTime(duration)}`);}
@@ -79,5 +81,5 @@ $('set-a').onclick=()=>{$('loop-a').value=videoTime.toFixed(1);checkLoop();};$('
 $('library-open').onclick=()=>$('library').showModal();$('library-close').onclick=()=>$('library').close();
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)&&!$('library').open){e.preventDefault();toggle();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)showState(player.getPlayerState());});
-try{const res=await fetch('songs/catalog.json');if(!res.ok)throw Error('曲リストの取得に失敗しました。');catalog=await res.json();if(!catalog.length)throw Error('曲がまだ登録されていません。');renderLibrary();await loadSong(catalog[0]);loadYouTube();}catch(e){status('score-status',e.message,true);status('video-status','曲の読み込み後に動画を表示します。');}
+try{const res=await fetch('songs/catalog.json');if(!res.ok)throw Error('曲リストの取得に失敗しました。');catalog=await res.json();if(!catalog.length)throw Error('曲がまだ登録されていません。');renderLibrary();await loadSong(catalog.find(item=>item.id===new URL(location.href).searchParams.get('song'))||catalog[0]);loadYouTube();}catch(e){status('score-status',e.message,true);status('video-status','曲の読み込み後に動画を表示します。');}
 requestAnimationFrame(frame);

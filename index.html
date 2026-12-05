@@ -10,7 +10,7 @@
 <body>
 <header class="site-header"><a class="brand" href="./" aria-label="otoha ホーム"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4v20M11 4v20M18 4v20M25 4v20"/><path class="accent" d="M11 4v9M18 4v5"/></svg>otoha<span>音名で弾く、ピアノロール。</span></a><button id="library-open" class="quiet">曲を選ぶ <span aria-hidden="true">⌄</span></button></header>
 <main>
-<section class="song-heading"><div><p class="eyebrow">PIANO PRACTICE <span>01</span></p><h1 id="song-title">ローリンガール</h1><p id="artist">wowaka feat. 初音ミク</p></div><div class="song-meta"><span id="arrangement">ピアノアレンジ</span><b><span id="bpm">195</span> <small>BPM</small></b></div></section>
+<section class="song-heading"><div><p class="eyebrow">PIANO PRACTICE <span id="song-number">01</span></p><h1 id="song-title">ローリンガール</h1><p id="artist">wowaka feat. 初音ミク</p></div><div class="song-meta"><span id="arrangement">ピアノアレンジ</span><b><span id="bpm">195</span> <small>BPM</small></b></div></section>
 <div class="workspace">
 <aside class="companion">
 <div class="video-title"><span class="youtube-mark">▶</span> YouTube <span>公式動画</span></div>
@@ -33,7 +33,7 @@
 <details class="settings"><summary>表示・同期設定 <span>音名 / 流れる速さ / タイミング</span></summary><div class="settings-grid"><label>音名<select id="labels"><option value="ja">ドレミ</option><option value="en">C D E</option></select></label><label>先に見せる時間<select id="ahead"><option value="2" selected>2秒</option><option value="4">4秒</option><option value="6">6秒</option><option value="8">8秒</option></select></label><label>譜面の開始位置（秒）<input id="offset" type="number" min="-60" max="60" step="0.05" value="0"></label><label>譜面の時間倍率<input id="scale" type="number" min="0.5" max="2" step="0.001" value="1"></label></div><p>音よりバーが早ければ、開始位置を増やします。曲の後半ほどずれる場合は時間倍率を調整します。設定はこの端末に保存されます。</p><button id="settings-reset" class="quiet">この曲の設定を戻す</button></details>
 </section>
 </div>
-<footer><span>otoha / PIANO ROLL</span><span>イヤホン推奨 · <kbd>Space</kbd> 再生 / 停止</span><!-- app-version:start --><small id="app-version">v3</small><!-- app-version:end --></footer>
+<footer><span>otoha / PIANO ROLL</span><span>イヤホン推奨 · <kbd>Space</kbd> 再生 / 停止</span><!-- app-version:start --><small id="app-version">v4</small><!-- app-version:end --></footer>
 </main>
-<dialog id="library"><div class="dialog-heading"><h2>曲を選ぶ</h2><button id="library-close" class="icon-button" aria-label="閉じる">×</button></div><div id="song-list"></div><p class="muted">曲はこれから追加予定です。</p></dialog>
+<dialog id="library"><div class="dialog-heading"><h2>曲を選ぶ</h2><button id="library-close" class="icon-button" aria-label="閉じる">×</button></div><div id="song-list"></div><p class="muted">曲を選ぶと動画と譜面が切り替わります。</p></dialog>
 </body></html>

@@ -19,7 +19,9 @@ export class PianoRoll {
     document.getElementById('range-hint').textContent=this.width>this.scroll.clientWidth+2?'横にスワイプして音域を移動':'バーの下端が線に届いたら弾く';
   }
   center(){
-    const upcoming=this.notes.find(n=>n.t>=this.time&&n.h==='R')||this.notes[0];
+    const filtered=this.notes.filter(n=>this.hand==='both'||n.h===this.hand);
+    const first=filtered.find(n=>n.t+n.d>this.time);
+    const upcoming=filtered.find(n=>n.h==='R'&&n.t+n.d>this.time&&n.t<=this.time+this.ahead)||first;
     const key=this.layout.keys.get(upcoming?.n||60);if(key)this.scroll.scrollLeft=Math.max(0,key.x-this.scroll.clientWidth*.6);
   }
   text(label,x,y,width,size=13){
