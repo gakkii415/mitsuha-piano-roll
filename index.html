@@ -1,39 +1,134 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111512"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>otoha — 音名で弾くピアノロール</title>
-<meta name="description" content="YouTubeに合わせて、ドレミ付きの音符が鍵盤へ流れるピアノ練習プレイヤー。">
-<link rel="stylesheet" href="styles.css"><script type="module" src="src/app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141714">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>otoha — ピアノ練習室</title>
+  <meta name="description" content="ピアノの実演を見ながら、聴きながら、弾きたいフレーズを繰り返し練習できます。">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="./" aria-label="otoha ホーム"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4v20M11 4v20M18 4v20M25 4v20"/><path class="accent" d="M11 4v9M18 4v5"/></svg>otoha<span>音名で弾く、ピアノロール。</span></a><button id="library-open" class="quiet">曲を選ぶ <span aria-hidden="true">⌄</span></button></header>
-<main>
-<section class="song-heading"><div><p class="eyebrow">PIANO PRACTICE <span id="song-number">01</span></p><h1 id="song-title">ローリンガール</h1><p id="artist">wowaka feat. 初音ミク</p></div><div class="song-meta"><span id="arrangement">ピアノアレンジ</span><b><span id="bpm">195</span> <small>BPM</small></b></div></section>
-<div class="workspace">
-<aside class="companion">
-<div class="video-title"><span class="youtube-mark">▶</span> YouTube <span>公式動画</span></div>
-<div class="video-frame"><div id="youtube"></div></div>
-<p id="video-status" role="status">YouTubeを読み込んでいます…</p>
-<a id="watch" href="https://www.youtube.com/watch?v=vnw8zURAxkU" target="_blank" rel="noopener">YouTubeで開く ↗</a>
-<div class="practice-note"><p class="eyebrow">HOW TO PLAY</p><h2>線に届いたら、弾く。</h2><p>バーの「ドレミ」を読みながら、<br>光る鍵盤に合わせて弾いてみよう。</p><div class="hand-key"><span><i class="left-dot"></i>左手</span><span><i class="right-dot"></i>右手</span></div></div>
-<details class="score-info"><summary>この譜面について</summary><p id="score-description"></p><a id="score-source" target="_blank" rel="noopener">譜面データの出典 ↗</a><p>音声はYouTubeから再生します。YouTubeの音声から自動採譜する機能ではありません。</p></details>
-</aside>
-<section class="instrument" aria-label="ピアノ練習">
-<div class="roll-toolbar"><div class="hand-switch" role="group" aria-label="表示する手"><button data-hand="both" aria-pressed="true">両手</button><button data-hand="R" aria-pressed="false"><i class="right-dot"></i>右手</button><button data-hand="L" aria-pressed="false"><i class="left-dot"></i>左手</button></div><label class="view-label"><span>鍵盤</span><select id="view" aria-label="鍵盤の表示幅"><option value="readable">読みやすく</option><option value="fit">全音域</option></select></label></div>
-<div class="roll-scroll" id="roll-scroll"><canvas id="roll" role="img" aria-label="ドレミ付きの音符が上から鍵盤へ流れます。青が左手、緑が右手。"></canvas></div>
-<div class="roll-caption"><span><i></i>この線で弾く</span><span id="range-hint">横にスワイプして音域を移動</span></div>
-<div id="score-status" role="status">譜面を読み込んでいます…</div>
-<div class="transport">
-<div class="timeline"><output id="time">0:00</output><input id="seek" type="range" min="0" max="1" value="0" step="0.01" aria-label="再生位置" disabled><output id="duration">—:—</output></div>
-<div class="transport-actions"><button id="reset" class="icon-button" aria-label="最初に戻る" title="最初に戻る" disabled>↺</button><button id="play" class="play" disabled><span id="play-icon">▶</span><span id="play-label">再生する</span></button><label class="speed-label"><select id="speed" aria-label="再生速度" disabled><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><span>再生速度</span></label><button id="loop" class="quiet" aria-pressed="false" disabled>↔ <span>区間リピート</span></button></div>
-<div id="loop-panel" hidden><label>A <input id="loop-a" type="number" min="0" step="0.1" value="0" aria-label="リピート開始秒"></label><button id="set-a">現在位置</button><label>B <input id="loop-b" type="number" min="0" step="0.1" value="10" aria-label="リピート終了秒"></label><button id="set-b">現在位置</button><span id="loop-status" role="status">秒で指定</span></div>
-</div>
-<details class="settings"><summary>表示・同期設定 <span>音名 / 流れる速さ / タイミング</span></summary><div class="settings-grid"><label>音名<select id="labels"><option value="ja">ドレミ</option><option value="en">C D E</option></select></label><label>先に見せる時間<select id="ahead"><option value="2" selected>2秒</option><option value="4">4秒</option><option value="6">6秒</option><option value="8">8秒</option></select></label><label>譜面の開始位置（秒）<input id="offset" type="number" min="-60" max="60" step="0.05" value="0"></label><label>譜面の時間倍率<input id="scale" type="number" min="0.5" max="2" step="0.001" value="1"></label></div><p>音よりバーが早ければ、開始位置を増やします。曲の後半ほどずれる場合は時間倍率を調整します。設定はこの端末に保存されます。</p><button id="settings-reset" class="quiet">この曲の設定を戻す</button></details>
-</section>
-</div>
-<footer><span>otoha / PIANO ROLL</span><span>イヤホン推奨 · <kbd>Space</kbd> 再生 / 停止</span><!-- app-version:start --><small id="app-version">v4</small><!-- app-version:end --></footer>
-</main>
-<dialog id="library"><div class="dialog-heading"><h2>曲を選ぶ</h2><button id="library-close" class="icon-button" aria-label="閉じる">×</button></div><div id="song-list"></div><p class="muted">曲を選ぶと動画と譜面が切り替わります。</p></dialog>
-</body></html>
+  <header class="masthead">
+    <div class="frame top-row">
+      <a class="brand" href="./" aria-label="otoha ピアノ練習室 ホーム">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="wordmark">otoha</span>
+        <span class="brand-caption">ピアノ練習室</span>
+      </a>
+      <button type="button" class="library-button" id="library-open" aria-haspopup="dialog">
+        <span class="menu-glyph" aria-hidden="true"></span>曲を選ぶ
+      </button>
+    </div>
+  </header>
+
+  <main class="frame">
+    <header class="track-heading">
+      <div class="track-identity">
+        <h1 id="song-title">ピアノ練習室</h1>
+        <p id="artist"></p>
+      </div>
+      <p id="mode-label"></p>
+    </header>
+
+    <section class="practice" aria-label="演奏を練習する">
+      <div class="stages">
+        <div id="video-stage" class="video-stage" hidden><div id="youtube"></div></div>
+
+        <div id="roll-stage" hidden>
+          <div class="roll-tools">
+            <div class="hands" role="group" aria-label="表示するパート">
+              <button type="button" data-hand="both" aria-pressed="true">両手</button>
+              <button type="button" data-hand="melody" hidden aria-pressed="false">旋律</button>
+              <button type="button" data-hand="L" aria-pressed="false"><span class="left-color" aria-hidden="true"></span>左手</button>
+              <button type="button" data-hand="R" aria-pressed="false"><span class="right-color" aria-hidden="true"></span>右手</button>
+            </div>
+            <button type="button" id="phrase" hidden disabled>右手のフレーズを練習</button>
+            <details class="roll-options">
+              <summary>譜面の表示</summary>
+              <div class="option-body">
+                <label for="view">鍵盤の幅</label>
+                <select id="view"><option value="readable">音を追う</option><option value="fit">全音域</option></select>
+                <label for="labels">音名</label>
+                <select id="labels"><option value="ja">ドレミ</option><option value="en">C D E</option></select>
+                <label for="ahead">先読み</label>
+                <select id="ahead"><option value="2">2秒</option><option value="4" selected>4秒</option><option value="6">6秒</option><option value="8">8秒</option></select>
+              </div>
+            </details>
+          </div>
+          <div id="roll-scroll">
+            <canvas id="roll" role="img" aria-label="音名付きのバーが鍵盤に届いたら、その音を弾きます。青は左手、緑は右手。"></canvas>
+            <div id="hand-frame">
+              <video id="take-video" playsinline preload="metadata" aria-label="実際に弾いているピアニストの手元" hidden></video>
+            </div>
+          </div>
+          <div class="roll-caption"><span id="range-hint"></span><span id="score-status" role="status"></span></div>
+        </div>
+
+      </div>
+
+      <div class="desk">
+        <div class="timeline">
+          <output id="time">0:00</output>
+          <input id="seek" type="range" min="0" max="1" value="0" step="0.01" aria-label="再生位置" disabled>
+          <output id="duration">—:—</output>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="play" class="play" disabled><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">再生</span></button>
+          <button type="button" id="step-back" class="rewind" disabled><span class="back-arrow" aria-hidden="true">↶</span>5秒戻る</button>
+          <button type="button" id="reset" class="reset" title="最初に戻る" aria-label="最初に戻る" disabled><span aria-hidden="true">❘◂</span></button>
+          <div class="secondary-controls">
+            <label for="speed">再生速度</label>
+            <select id="speed" disabled>
+              <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+            </select>
+            <button type="button" id="loop" aria-controls="loop-panel" aria-pressed="false" disabled><span aria-hidden="true">↔</span> 区間リピート</button>
+          </div>
+        </div>
+
+        <div id="loop-panel" hidden>
+          <div class="loop-point">
+            <label for="loop-a">開始 A（秒）</label>
+            <input id="loop-a" type="number" min="0" step="0.1" value="0"><button type="button" id="set-a" aria-label="現在位置を開始点に設定">現在位置</button>
+          </div>
+          <div class="loop-point">
+            <label for="loop-b">終了 B（秒）</label>
+            <input id="loop-b" type="number" min="0" step="0.1" value="10"><button type="button" id="set-b" aria-label="現在位置を終了点に設定">現在位置</button>
+          </div>
+          <p id="loop-status" role="status"></p>
+        </div>
+
+        <div class="playback-info">
+          <p id="video-status" role="status">教材を読み込んでいます…</p>
+          <button type="button" id="return-video" hidden>教材の動画に戻る</button>
+          <button type="button" id="fallback-lesson" hidden>Summer の手元とドレミで練習</button>
+          <a id="watch" target="_blank" rel="noopener" hidden>YouTubeで開く ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="credits">
+      <p id="lesson-credit"></p>
+      <details>
+        <summary>この教材について</summary>
+        <p id="score-description"></p>
+        <a id="score-source" target="_blank" rel="noopener">出典を見る ↗</a>
+        <a id="credits-link" href="#" hidden target="_blank" rel="noopener">素材と利用条件 ↗</a>
+      </details>
+      <!-- app-version:start --><small id="app-version">v5</small><!-- app-version:end -->
+    </footer>
+  </main>
+
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="dialog-header">
+      <h2 id="library-title">練習する曲</h2>
+      <button type="button" id="library-close" aria-label="閉じる">×</button>
+    </div>
+    <div id="song-list"></div>
+  </dialog>
+</body>
+</html>

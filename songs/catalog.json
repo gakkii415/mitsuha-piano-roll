@@ -1,30 +1,79 @@
 [
   {
-    "id": "rolling-girl",
-    "title": "ローリンガール",
-    "artist": "wowaka feat. 初音ミク",
-    "videoId": "vnw8zURAxkU",
-    "score": "songs/rolling-girl.json",
-    "bpm": 195,
-    "offset": 0,
-    "timeScale": 1,
-    "arrangement": "ピアノアレンジ",
-    "source": "https://onlinesequencer.net/4186898",
-    "sourceLabel": "Online Sequencer #4186898",
-    "description": "公開ピアノ譜を表示用に変換。原曲の全パートを再現する譜面ではありません。左右は中央ドを境に振り分けています。公式動画との実音照合は未完了です。時刻のずれは「表示・同期設定」で調整できます。"
+    "id": "summer",
+    "title": "Summer",
+    "artist": "久石 譲",
+    "label": "手元とドレミ · 全曲",
+    "kind": "performance",
+    "media": "songs/performance/summer.mp4",
+    "poster": "songs/performance/summer.jpg",
+    "score": "songs/performance/summer.json",
+    "keyboard": {
+      "first": 21,
+      "last": 108,
+      "left": 0,
+      "right": 1,
+      "aspect": 3.98374
+    },
+    "credit": "ピアノ演奏　Yujeong",
+    "partLabel": "青は左手、緑は右手",
+    "source": "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1",
+    "sourceLabel": "演奏データの出典 ↗",
+    "description": "演奏者の手元、ピアノの音、鍵盤を押した時刻を同じ演奏から表示します。左右は PianoVAM の運指推定に基づきます。 出典は PianoVAM v1.2（Kim ほか、CC BY-NC 4.0）。映像は鍵盤部分を切り出し、同時録音した音を重ねています。",
+    "exercise": {
+      "start": 8.2,
+      "end": 11.3,
+      "hand": "R",
+      "speed": 0.5,
+      "label": "右手の最初の7音を練習"
+    },
+    "creditsUrl": "https://github.com/gakkii415/mitsuha-piano-roll/blob/main/songs/performance/SUMMER.md"
+  },
+  {
+    "id": "hana",
+    "title": "花に亡霊",
+    "artist": "ヨルシカ",
+    "label": "YouTube実演とドレミ · 全曲",
+    "kind": "paired",
+    "videoId": "soLq4DuKfDQ",
+    "score": "songs/performance/hana.json",
+    "melody": true,
+    "credit": "ピアノ演奏　PianiCast",
+    "source": "https://www.mymusic5.com/pianicast/75988",
+    "sourceLabel": "演奏者の楽譜を見る ↗",
+    "description": "PianiCast の演奏から採譜された PIAST の音符を動画の再生位置に合わせています。左右は推定です。細かい装飾音やペダルの長さには誤差があります。",
+    "partLabel": "旋律だけでも練習できます",
+    "exercise": {
+      "start": 7.1,
+      "end": 16.0,
+      "hand": "melody",
+      "speed": 0.5,
+      "label": "冒頭の旋律を練習"
+    },
+    "creditsUrl": "https://github.com/gakkii415/mitsuha-piano-roll/blob/main/songs/performance/HANA.md"
   },
   {
     "id": "odoriko",
     "title": "踊り子",
     "artist": "Vaundy",
-    "videoId": "7HgJIAUtICU",
-    "score": "songs/odoriko.json",
-    "bpm": 157,
-    "offset": 0,
-    "timeScale": 1,
-    "arrangement": "メロディ＋ベース",
-    "source": "https://onlinesequencer.net/3487035",
-    "sourceLabel": "koipanda / Online Sequencer #3487035",
-    "description": "公開シーケンスのメロディを右手、ベースを左手として表示します。ドラムやその他の伴奏は省いています。公式動画との実音照合は未完了です。時刻のずれは「表示・同期設定」で調整できます。"
+    "label": "ドレミ付き動画 · 初級",
+    "kind": "video",
+    "videoId": "gT8rvIIkxak",
+    "credit": "ピアノ教材　ばーんミュージック",
+    "source": "https://www.youtube.com/watch?v=gT8rvIIkxak",
+    "sourceLabel": "作者の教材を見る ↗",
+    "description": "右手、左手、両手の順に、動画に入っているお手本とピアノロールを追って練習できます。"
+  },
+  {
+    "id": "rolling-girl",
+    "title": "ローリンガール",
+    "artist": "wowaka feat. 初音ミク",
+    "label": "ドレミ付き動画",
+    "kind": "video",
+    "videoId": "1_g0kfuhF74",
+    "credit": "ピアノ教材　森拓磨",
+    "source": "https://www.youtube.com/watch?v=1_g0kfuhF74",
+    "sourceLabel": "作者の教材を見る ↗",
+    "description": "落ちてくる音符に書かれたドレミを読み、右手はオレンジ、左手は青の音を弾きます。"
   }
 ]

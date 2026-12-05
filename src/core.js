@@ -3,7 +3,9 @@ export const EN = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B
 export const black = n => [1,3,6,8,10].includes(n % 12);
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const formatTime = s => `${Math.floor(Math.max(0,s)/60)}:${String(Math.floor(Math.max(0,s)%60)).padStart(2,'0')}`;
-export const scoreTime = (video, offset, scale) => (video - offset) / scale;
+export function matchesPart(note, part) {
+  return part === 'both' || note.h === part || (part === 'melody' && note.melody === true);
+}
 export function validateScore(data) {
   if (!Array.isArray(data.notes) || !data.notes.length || data.notes.length > 200000) throw Error('譜面の音符データがありません。');
   return data.notes.map(n => {
@@ -12,7 +14,7 @@ export function validateScore(data) {
   }).sort((a,b)=>a.t-b.t);
 }
 export function noteRange(notes, hand = 'both') {
-  const filtered = notes.filter(n => hand === 'both' || n.h === hand);
+  const filtered = notes.filter(n => matchesPart(n, hand));
   if (!filtered.length) return [48,83];
   let lo=108,hi=21;
   for(const n of filtered){lo=Math.min(lo,n.n);hi=Math.max(hi,n.n);}
@@ -28,6 +30,6 @@ export function keyboardLayout(lo,hi,width) {
   return {keys,kw,whites};
 }
 export function visibleNotes(notes,time,ahead,hand) {
-  return notes.filter(n => n.t<=time+ahead && n.t+n.d>time && (hand==='both'||n.h===hand));
+  return notes.filter(n => n.t<=time+ahead && n.t+n.d>time && matchesPart(n, hand));
 }
 export function validLoop(a,b,duration) {return Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&b<=duration&&b-a>=.5;}
